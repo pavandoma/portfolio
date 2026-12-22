@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
  * to centre. Under reduced motion they still look at the pointer, but snap
  * instead of easing and never blink.
  */
-export function EyeCard() {
+export function EyeCard({ status = "Watching for good problems" }: { status?: string }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const eyes = useRef<(HTMLDivElement | null)[]>([]);
   const pupils = useRef<(HTMLDivElement | null)[]>([]);
@@ -150,7 +150,7 @@ export function EyeCard() {
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400">
               Status
             </p>
-            <p className="mt-1 text-sm text-gray-200">Watching for good problems</p>
+            <p className="mt-1 text-sm text-gray-200">{status}</p>
           </div>
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />

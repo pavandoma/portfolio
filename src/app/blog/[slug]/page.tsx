@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReadingProgress } from "@/components/site/reading-progress";
 import { githubIcon, SiteShell } from "@/components/site/shell";
 import { formatDate, postBySlug, posts, readingMinutes } from "@/content/blog";
+import { profile } from "@/content/profile";
 import { displayName } from "@/content/site";
+import { rssAlternate, SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -17,10 +20,24 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const post = postBySlug((await params).slug);
+  if (!post) return { title: "Blog" };
+  const url = `/blog/${post.slug}/`;
   return {
-    title: post?.title ?? "Blog",
-    description: post?.excerpt,
-    alternates: { canonical: post ? `/blog/${post.slug}/` : "/" },
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: url, ...rssAlternate },
+    keywords: post.tags,
+    authors: [{ name: profile.name, url: SITE_URL }],
+    openGraph: {
+      type: "article",
+      url,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: `${post.date}T12:00:00Z`,
+      authors: [profile.name],
+      tags: post.tags,
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt },
   };
 }
 
@@ -39,11 +56,32 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = postBySlug((await params).slug);
   if (!post) notFound();
   const others = posts.filter((p) => p.slug !== post.slug);
+  const url = `${SITE_URL}/blog/${post.slug}/`;
+  // Article data for search engines, linked to the site's Person entry.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: `${post.date}T12:00:00Z`,
+    url,
+    mainEntityOfPage: url,
+    image: `${url}opengraph-image`,
+    keywords: post.tags.join(", "),
+    author: { "@id": `${SITE_URL}/#person` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
 
   return (
     <SiteShell base="/" current="#blogs">
-      <main className="relative px-4 pb-16 pt-28 md:px-6">
-        <article className="mx-auto max-w-3xl rounded-[2rem] border border-white/10 bg-gray-950/80 px-6 py-12 md:px-14 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ReadingProgress target="#story" />
+      <main id="main" tabIndex={-1} className="relative px-4 pb-16 pt-28 outline-none md:px-6">
+        <article id="story" className="mx-auto max-w-3xl rounded-[2rem] border border-white/10 bg-gray-950/80 px-6 py-12 md:px-14 md:py-16">
           <Link
             href="/#blogs"
             className="group/back -my-3 inline-flex items-center gap-2 py-3 text-sm text-gray-400 transition-[color,scale] duration-200 hover:text-emerald-300 active:scale-95"

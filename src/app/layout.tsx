@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { profile } from "@/content/profile";
-import { SITE_URL } from "@/lib/site";
+import { education, profile, skills } from "@/content/profile";
+import { rssAlternate, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -38,6 +33,14 @@ const jsonLd = {
       name: profile.name,
       jobTitle: profile.title,
       url: `${SITE_URL}/`,
+      email: `mailto:${profile.email}`,
+      image: `${SITE_URL}/opengraph-image`,
+      description: profile.tagline,
+      alumniOf: education.map((e) => ({
+        "@type": "CollegeOrUniversity",
+        name: e.institution,
+      })),
+      knowsAbout: skills.find((g) => g.category.startsWith("LLMs"))?.items ?? [],
       sameAs: profile.links.filter((l) => l.href.startsWith("http")).map((l) => l.href),
     },
   ],
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: `%s — ${profile.name}` },
   description: profile.tagline,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", ...rssAlternate },
   keywords: [
     "AI engineer",
     "machine learning engineer",
@@ -84,11 +87,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistMono.variable} h-full antialiased`}
     >
       <head>
         {/* Scroll reveals start hidden and are shown by JS; without JS, show

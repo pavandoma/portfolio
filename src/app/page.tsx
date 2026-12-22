@@ -9,6 +9,7 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHead } from "@/components/site/section-head";
 import { githubIcon, SiteShell } from "@/components/site/shell";
 import { formatDate, posts, readingMinutes } from "@/content/blog";
+import { rssAlternate } from "@/lib/site";
 import { profile, skills, stats } from "@/content/profile";
 import {
   displayName,
@@ -22,7 +23,7 @@ import {
 
 // Title, description and social cards come from the root layout.
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", ...rssAlternate },
 };
 
 /** Button hover motion: a small lift, and any arrow inside slides along. */
@@ -49,11 +50,9 @@ const chip =
   "rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300";
 
 export default function HomePage() {
-  const firstName = displayName.split(" ")[0];
-
   return (
     <SiteShell>
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         {/* ── Hero ─────────────────────────────────────────── */}
         <section
           id="home"
@@ -367,9 +366,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="relative border-t border-white/5 px-6 py-10 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} {displayName}. Built by {firstName} with Next.js and Tailwind CSS.
-      </footer>
     </SiteShell>
   );
 }

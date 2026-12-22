@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Nunito, Poppins } from "next/font/google";
+import { SiteFooter } from "./footer";
 import { SiteNav } from "./nav";
 
 // Poppins for headings, Nunito for everything else.
@@ -30,7 +31,8 @@ export const githubIcon = (className = "h-4 w-4") => (
 
 /**
  * Everything the site's pages share: the fonts, the star field pinned
- * behind the page, and the header.
+ * behind the page, the header and the footer. Each page's <main> carries
+ * id="main" so the skip link has somewhere to land.
  *
  * `base` prefixes the header's section links, so on a blog post they point
  * back to the home page's sections; `current` is the link highlighted first.
@@ -66,8 +68,15 @@ export function SiteShell({
         ))}
       </div>
 
+      <a
+        href="#main"
+        className="fixed left-4 top-4 z-[60] -translate-y-20 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-medium text-black transition-transform focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
       <SiteNav base={base} current={current} />
       {children}
+      <SiteFooter base={base} />
     </div>
   );
 }

@@ -8,3 +8,11 @@
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://voiyu.com"
 ).replace(/\/+$/, "");
+
+/**
+ * The blog's RSS feed, for <link rel="alternate">. A page that sets its own
+ * `alternates` replaces the layout's, so each page spreads this in.
+ */
+export const rssAlternate = {
+  types: { "application/rss+xml": [{ url: "/feed.xml", title: "Blog" }] },
+};
