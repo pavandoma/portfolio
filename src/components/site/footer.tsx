@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { profile } from "@/content/profile";
 import { displayName, email, github, linkedin } from "@/content/site";
 import { BackToTop } from "./back-to-top";
 
@@ -24,7 +23,6 @@ export function SiteFooter({ base = "" }: { base?: string }) {
     { href: github, label: "GitHub", external: true },
     { href: linkedin, label: "LinkedIn", external: true },
     { href: `mailto:${email}`, label: "Email", external: false },
-    { href: "/feed.xml", label: "RSS feed", external: false },
   ].filter((l) => l.href);
 
   return (
@@ -39,12 +37,10 @@ export function SiteFooter({ base = "" }: { base?: string }) {
             <span className="text-emerald-400">&lt;</span>Pavan<span className="text-emerald-400">/&gt;</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
-            {profile.title} building LLM systems that earn trust. Your AI agent can read this
-            site too: see{" "}
-            <a href="/llms.txt" className="text-emerald-300 underline-offset-4 hover:underline">
-              llms.txt
-            </a>
-            .
+            I&apos;m Pavan, an AI/ML engineer with a Master&apos;s in Artificial Intelligence from
+            the University at Buffalo. I build retrieval-augmented systems and the data pipelines
+            behind them, and I care most about whether a model can be trusted once real people
+            rely on it.
           </p>
         </div>
 
