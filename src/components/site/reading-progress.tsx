@@ -19,7 +19,7 @@ export function ReadingProgress({ target }: { target: string }) {
       const r = el.getBoundingClientRect();
       const span = r.height - window.innerHeight;
       const p = span <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / span));
-      bar.current!.style.transform = `scaleX(${p})`;
+      bar.current!.style.scale = `${p} 1`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -35,8 +35,8 @@ export function ReadingProgress({ target }: { target: string }) {
   }, [target]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-0.5" aria-hidden="true">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-emerald-400" />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[3px]" aria-hidden="true">
+      <div ref={bar} className="h-full origin-left bg-emerald-400" style={{ scale: "0 1" }} />
     </div>
   );
 }
